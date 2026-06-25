@@ -1,0 +1,100 @@
+Atividade 1:
+
+SELECT ProductName AS 'Nome do produto',
+			UnitPrice AS 'Preço do produto'
+FROM products
+ WHERE UnitPrice > (SELECT AVG(UnitPrice) AS Media
+ FROM products
+
+)
+  LIMIT 15;
+
+Atividade 2:
+
+SELECT CONCAT (LastName , ' ' , FirstName) AS Nome
+FROM employees
+WHERE BirthDate < (SELECT MAX(BirthDate)
+						FROM employees)
+LIMIT 5;
+
+Atividade 3:
+
+SELECT ProductName AS 'Nome do produto',
+		UnitPrice AS 'Preço do produto',
+(
+	SELECT AVG (p2.UnitPrice)
+		FROM products p2
+        WHERE p2.CategoryID = p1.CategoryID
+        ) AS 'Preço medio da categoria'
+FROM products p1
+LIMIT 10;
+
+Atividade 4:
+
+SELECT CONCAT(ContactName, ' ', Country) AS 'Cliente // país'
+FROM Customers
+WHERE Country = (
+				SELECT Country
+                FROM pliers
+                 WHERE plierID = 1
+				);
+
+Atividade 5:
+
+SELECT ProductID AS 'Produto',
+		UnitPrice AS 'Preço'
+FROM products
+WHERE (UnitPrice * 10) < ( SELECT MAX(UnitPrice)
+									FROM products)
+LIMIT 12;
+
+Atividade 6:
+
+SELECT CustomerName,
+       CONCAT(
+           'Última compra em: ',
+           (
+               SELECT MAX(OrderDate)
+               FROM Orders
+               WHERE Orders.CustomerID = Customers.CustomerID
+           )
+       ) AS 'Última Compra'
+FROM Customers
+LIMIT 8;
+
+Atividade 7:
+
+SELECT orderdetails.OrderDetailID AS 'Detalhes da encomenda',
+				orderdetails.Quantity AS 'Quantidade'
+FROM orderdetails
+WHERE Quantity = (
+			SELECT MAX(Quantity)
+						FROM orderdetails)
+LIMIT 5;
+
+
+Atividade 8:
+
+SELECT CONCAT(ShipperName, ' ', Phone) AS 'Transportadora // Telefone'
+FROM shippers
+WHERE ShipperID IN (
+		SELECT ShipperID
+        FROM orders
+        WHERE CustomerID = 4
+        )
+LIMIT 3;
+
+Atividade 9:
+
+SELECT ProdutoComDesconto.ProductName AS 'Nome do Produto',
+       ProdutoComDesconto.NovoPreco AS 'Novo Preço'
+FROM (
+    SELECT ProductName,
+           Price * 0.8 AS NovoPreco
+    FROM Products
+) AS ProdutoComDesconto
+WHERE ProdutoComDesconto.NovoPreco > 50
+LIMIT 10;
+
+Atividade 10:
+
